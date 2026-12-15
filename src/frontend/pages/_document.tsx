@@ -10,6 +10,7 @@ const {
   WEB_OTEL_SERVICE_NAME,
   PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
   PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
+  PUBLIC_FARO_COLLECTOR_URL = '',
   OTEL_COLLECTOR_HOST,
 } = process.env;
 
@@ -43,6 +44,7 @@ export default class MyDocument extends Document<{ envString: string }> {
           NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: '${otlpTracesEndpoint}',
           NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: '${otlpLogsEndpoint}',
           IS_SYNTHETIC_REQUEST: '${isSyntheticRequest}',
+          NEXT_PUBLIC_FARO_URL: '${PUBLIC_FARO_COLLECTOR_URL}',
         };`;
       return {
         ...initialProps,

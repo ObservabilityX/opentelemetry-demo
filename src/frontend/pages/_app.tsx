@@ -4,6 +4,9 @@
 import '../styles/globals.css';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App, { AppContext, AppProps } from 'next/app';
+import Router from 'next/router';
+import { useEffect } from 'react';
+import { faro } from '@grafana/faro-web-sdk';
 import CurrencyProvider from '../providers/Currency.provider';
 import CartProvider from '../providers/Cart.provider';
 import AnalyticsTag from '../components/AnalyticsTag/AnalyticsTag';
@@ -22,6 +25,7 @@ declare global {
       NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT?: string;
       NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT?: string;
       IS_SYNTHETIC_REQUEST?: string;
+      NEXT_PUBLIC_FARO_URL?: string;
     };
   }
 }
@@ -61,6 +65,15 @@ if (typeof window !== 'undefined') {
 const queryClient = new QueryClient();
 
 function MyApp({ Component, pageProps }: AppProps) {
+  // Report each route as a Faro page view. faro.api is only set once
+  // instrumentation-client.ts has started Faro, which it skips when no URL is configured.
+  useEffect(() => {
+    const view = () => faro.api?.setView({ name: Router.pathname });
+    view();
+    Router.events.on('routeChangeComplete', view);
+    return () => Router.events.off('routeChangeComplete', view);
+  }, []);
+
   return (
     <ThemeProvider theme={Theme}>
       <OpenFeatureProvider>
