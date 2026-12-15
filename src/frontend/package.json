@@ -70,6 +70,7 @@
     "protobufjs": true
   },
   "overrides": {
-    "rimraf": "^6.1.4"
+    "rimraf": "^6.1.4",
+    "@opentelemetry/api": "$@opentelemetry/api"
   }
 }
